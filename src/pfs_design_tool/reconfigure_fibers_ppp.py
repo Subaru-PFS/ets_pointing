@@ -950,6 +950,14 @@ def reconfigure_multiprocessing(
                             write_csv=False,
                         )
                         df_gaia_un = df_gaia_un[df_gaia_un["phot_bp_mean_mag"].notna()]
+                        # Use the targetdb column names before the frames are
+                        # concatenated. With `source_id` here and `obj_id` in the
+                        # science and sky frames, pd.concat fills `obj_id` with NaN
+                        # for the Gaia rows, the column becomes float64, and IDs
+                        # above 2**53 are rounded on the way to the pfsDesign.
+                        df_gaia_un = df_gaia_un.rename(
+                            columns={"source_id": "obj_id", "ref_epoch": "epoch"}
+                        )
 
                     df_sky_un = dbutils.generate_skyobjects_from_targetdb(
                         ra_un,
