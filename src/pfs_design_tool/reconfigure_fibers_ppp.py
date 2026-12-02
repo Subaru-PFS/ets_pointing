@@ -32,6 +32,9 @@ cobra_instrument_region = None
 min_sky_targets_per_instrument_region = None
 instrument_region_penalty = None
 
+from astropy.utils.iers import conf
+conf.auto_max_age = None
+
 
 def get_arguments():
     """Parse command-line arguments for PPP-based fiber reconfiguration."""
@@ -744,7 +747,7 @@ def reconfigure_multiprocessing(
                 ]
                 if ppc_backup:
                     df_filler_usr = df_filler_usr[
-                        df_filler_usr["grade"].isin(["G", "F"])
+                        df_filler_usr["grade"].isin(["C", "G", "F"])
                     ]
             elif rsl_mode == "M":
                 df_filler_usr = df_filler_usr[
@@ -755,7 +758,7 @@ def reconfigure_multiprocessing(
                 ]
                 if ppc_backup:
                     df_filler_usr = df_filler_usr[
-                        df_filler_usr["grade"].isin(["G", "F"])
+                        df_filler_usr["grade"].isin(["C", "G", "F"])
                     ]
 
             if conf["sfa"]["reduce_fillers"]:
