@@ -681,6 +681,12 @@ def generate_fillers_from_targetdb(
             ],
         )
 
+        df_res.loc[df_res["epoch"].isna(), "epoch"] = "J2000.0"
+        df_res.loc[df_res["pmra"].isna(), "pmra"] = 0.0
+        df_res.loc[df_res["pmdec"].isna(), "pmdec"] = 0.0
+        df_res.loc[df_res["parallax"].isna(), "parallax"] = 1.0e-7
+        df_res.loc[df_res["parallax"] == 0.0, "parallax"] = 1.0e-7
+
         # df_res = df_res[df_res["grade"] != "G"] # do not include obs. fillers
 
         # convert mag limits to flux (nJy)
